@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CremAura Ice Cream</title>
+<meta name="claude:search" content="A cinematic, Apple-style website for CremAura Desserts and Ice Creams in Domlur, Bengaluru. A giant photo-filled wordmark over a fan of sundae photos, a scroll-pinned zoom, a sideways-scrolling row of signature sundaes, an interactive flavour picker that recolours a scoop, scrolling photo rails, the full priced menu, a lightbox gallery, reviews and visiting details. Beige, espresso and gold luxury palette.">
+<link rel="icon" href="img/logo.png"><meta name="description" content="CremAura Desserts & Ice Creams, Domlur, Bengaluru. Thick, creamy, rich milk ice creams and layered sundaes, open till midnight."><meta property="og:title" content="CremAura Desserts & Ice Creams"><meta property="og:description" content="Thick. Creamy. Rich. Made slow, served with heart. Domlur, Bengaluru, open till midnight."><meta property="og:image" content="img/mango2.jpg"><meta name="theme-color" content="#F3E8D3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a launch keynote for a dessert house. Hushed, slow, golden, every pixel considered.
+   IDEA: the gold halo of the logo becomes the camera. It frames, zooms, fans and lights each dessert as you scroll.
+   PICTURE: a giant CremAura wordmark filled with a real sundae photo, over a fan of arched photo cards that splay as you move.
+   COLOUR and TYPE: logo beige #F3E8D3, ivory, espresso #17110D, gold #A0662A to #D9B26A. Cormorant Garamond display with Inter UI.
+   LAYOUT: full-bleed bands, pinned scroll scenes, content to 1240px, one column on phones. */
+:root{color-scheme:light;--cream:#F3E8D3;--ivory:#FBF6EC;--esp:#17110D;--cocoa:#2A1E16;--gold:#A0662A;--gold2:#D9B26A;--ink:#231812;--mute:#6E5B4A;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,76px);letter-spacing:-.01em}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(90px,11vw,160px) max(5vw,18px)}
+.lab{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.gold{background:linear-gradient(100deg,#8a5520,#d9b26a 40%,#f6e2ae 50%,#d9b26a 60%,#8a5520);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-250% 0}}
+.rv{opacity:0;transform:translateY(50px);filter:blur(10px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),filter 1.4s var(--ease)}.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+.split .ch{display:inline-block;opacity:0;transform:translateY(.7em) rotate(8deg);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--i)*20ms)}.split.in .ch{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:99px;font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--ink);transition:background .5s,color .5s,box-shadow .5s;cursor:pointer;position:relative;overflow:hidden;background:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.btn.f{background:linear-gradient(135deg,#A86C2C,#E4C27E);color:var(--esp);border-color:transparent}
+.btn.f::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1s var(--ease)}.btn.f:hover::after{transform:translateX(120%)}
+.btn:hover{box-shadow:0 16px 36px -12px rgba(160,102,42,.7)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{background-position:-40px 30px}50%{background-position:30px -40px}75%{background-position:-20px -15px}}
+.drip{position:absolute;left:0;right:0;top:-1px;height:clamp(70px,9vw,140px);z-index:5;pointer-events:none}.drip svg{width:100%;height:100%;display:block}.drip path{transform-origin:top;transform:scaleY(.25);transition:transform 2.2s var(--ease)}.drip.in path{transform:none}
+.fab{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:99px;background:var(--esp);color:var(--cream);text-decoration:none;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(120px);transition:transform .8s var(--ease)}.fab.on{transform:none}.fab img{width:34px;height:34px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .ch{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+#pre{position:fixed;inset:0;z-index:100;pointer-events:none}
+#pre .p{position:absolute;left:0;right:0;height:50.5%;background:var(--cream);transition:transform 1.3s var(--ease)}
+#pre .p.t{top:0}#pre .p.b{bottom:0}
+#pre.out .p.t{transform:translateY(-100%)}#pre.out .p.b{transform:translateY(100%)}
+#pre .c{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .5s}#pre.out .c{opacity:0}
+#pre .ring{width:170px;height:170px;position:relative;display:grid;place-items:center}
+#pre svg{position:absolute;inset:0}
+#pre circle{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:503;stroke-dashoffset:503;transform:rotate(-90deg);transform-origin:center}
+#pre img{width:118px;height:118px;border-radius:50%;opacity:0;transform:scale(.85);animation:pop 1.2s .3s var(--ease) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+#pct{position:absolute;bottom:8vh;left:0;right:0;text-align:center;font:500 13px Inter;letter-spacing:.3em;color:var(--gold)}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;background:linear-gradient(90deg,#9c6427,#f2d797,#9c6427);transform-origin:left;transform:scaleX(0)}
+#cur,#dot{position:fixed;top:0;left:0;z-index:95;pointer-events:none;border-radius:50%;display:none}
+#cur{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid var(--gold);transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),background .45s,border-color .45s}
+#cur.big{width:90px;height:90px;margin:-45px 0 0 -45px;background:rgba(217,178,106,.2);border-color:transparent;backdrop-filter:blur(2px)}
+#cur span{position:absolute;inset:0;display:grid;place-items:center;font:600 10px Inter;letter-spacing:.2em;color:var(--esp);opacity:0;transition:opacity .3s}#cur.big span{opacity:1}
+#dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold)}
+@media (hover:hover) and (pointer:fine){#cur,#dot{display:block}}
+</style>
+<div id="pre" aria-hidden="true"><div class="p t"></div><div class="p b"></div><div class="c"><div class="ring"><svg viewBox="0 0 170 170"><circle id="prc" cx="85" cy="85" r="80"/></svg><img src="img/logo.png" alt=""></div><div id="pct">0</div></div></div>
+<div id="bar" aria-hidden="true"></div><div id="cur" aria-hidden="true"><span>VIEW</span></div><div id="dot" aria-hidden="true"></div>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(5vw,18px);transition:background .6s,box-shadow .6s,padding .6s,transform .7s var(--ease)}
+nav.solid{background:rgba(251,246,236,.78);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 1px 0 rgba(160,102,42,.18);padding-block:8px}
+nav.hide{transform:translateY(-110%)}
+nav .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+nav .brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px rgba(160,102,42,.45);transition:transform .8s var(--ease)}nav .brand:hover img{transform:rotate(-14deg) scale(1.06)}
+nav .brand b{font:500 22px "Cormorant Garamond";letter-spacing:.16em}
+.links{display:flex;gap:28px;align-items:center}
+.links a{text-decoration:none;font-size:13px;letter-spacing:.06em;position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.links .btn{min-height:40px;padding:0 20px;font-size:11px}
+#burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
+#burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--gold);transition:transform .5s var(--ease),top .5s var(--ease)}
+#burger i:first-child{top:17px}#burger i:last-child{top:26px}
+body.open #burger i{background:var(--gold2)}body.open #burger i:first-child{top:21px;transform:rotate(45deg)}body.open #burger i:last-child{top:21px;transform:rotate(-45deg)}
+@media(max-width:860px){#burger{display:block}
+ .links{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:18px;background:var(--esp);clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path 1s var(--ease)}
+ body.open .links{clip-path:circle(150% at calc(100% - 40px) 36px)}
+ .links a{color:var(--cream);font:500 42px "Cormorant Garamond";letter-spacing:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .9s var(--ease)}
+ .links a.btn{font:600 12px Inter;letter-spacing:.12em;color:var(--esp);margin-top:12px}
+ body.open .links a{opacity:1;transform:none}
+ body.open .links a:nth-child(2){transition-delay:.06s}body.open .links a:nth-child(3){transition-delay:.12s}body.open .links a:nth-child(4){transition-delay:.18s}body.open .links a:nth-child(5){transition-delay:.24s}body.open .links a:nth-child(6){transition-delay:.3s}
+ body.open nav .brand b{color:var(--cream)}}
+</style>
+<nav id="nav">
+ <a class="brand" href="#top"><img src="img/logo.png" alt="CremAura logo"><b>CREMAURA</b></a>
+ <div class="links" id="links"><a href="#story">Story</a><a href="#signatures">Signatures</a><a href="#flavours">Flavours</a><a href="#build">Build yours</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a class="btn f" href="#visit">Visit tonight</a></div>
+ <button id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+
+<style>
+#top{position:relative;height:100svh;min-height:640px;background:radial-gradient(120% 90% at 50% 30%,#FFFAF0 0%,#F3E8D3 55%,#E6D2AE 100%);overflow:hidden;text-align:center}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#hero{position:relative;z-index:3;padding-top:clamp(96px,14vh,140px);will-change:transform}
+.live{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(160,102,42,.25);backdrop-filter:blur(8px);font:500 13px Inter;color:var(--ink);opacity:0;transform:translateY(14px);transition:opacity 1s 1.2s,transform 1.2s 1.2s var(--ease)}
+.live i{width:8px;height:8px;border-radius:50%;background:#3c9a5f;box-shadow:0 0 0 0 rgba(60,154,95,.5);animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(60,154,95,0)}100%{box-shadow:0 0 0 0 rgba(60,154,95,0)}}
+body.ready .live{opacity:1;transform:none}
+@media(min-width:701px){
+ #hero{padding-top:min(14vh,140px)}
+ #word{font-size:min(16.5vw,27svh)}
+ .fc{width:min(clamp(140px,17vw,250px),25svh);margin-left:calc(min(clamp(140px,17vw,250px),25svh)/-2)}
+ #fan{bottom:-6svh}
+}
+@media(min-width:701px) and (max-height:760px){#hero{padding-top:max(76px,12svh)}#word{font-size:min(16.5vw,23svh)}#tag{margin:4px 0 14px;font-size:min(2.6vw,4svh)}.live{display:none}#top .cta .btn{min-height:44px}.fc{width:21svh;margin-left:-10.5svh}#fan{bottom:-14svh}.halo{top:-24px;height:34px}}
+#top .lab{opacity:0;transform:translateY(14px);transition:opacity 1s .3s,transform 1.2s .3s var(--ease)}
+#word{font:600 clamp(76px,16.5vw,270px)/.86 "Cormorant Garamond",serif;letter-spacing:-.035em;margin:14px 0 0;background:linear-gradient(rgba(48,26,12,.28),rgba(48,26,12,.28)),url(img/berry.jpg) 50% 40%/120% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 18s ease-in-out infinite alternate}
+@keyframes pan{to{background-position:50% 75%}}
+#word .ch{display:inline-block;transform:translateY(105%);opacity:0;transition:transform 1.6s var(--ease),opacity 1.2s;transition-delay:calc(var(--i)*70ms)}
+#wordclip{overflow:hidden;padding:0 .05em .04em}
+#tag{font:italic 400 clamp(22px,2.6vw,34px)/1.2 "Cormorant Garamond";margin:6px 0 24px;opacity:0;transform:translateY(16px);transition:opacity 1.2s .9s,transform 1.2s .9s var(--ease)}
+#top .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;opacity:0;transform:translateY(16px);transition:opacity 1.2s 1.05s,transform 1.2s 1.05s var(--ease)}
+body.ready #top .lab,body.ready #tag,body.ready #top .cta{opacity:1;transform:none}
+body.ready #word .ch{transform:none;opacity:1}
+#fan{position:absolute;left:50%;bottom:-4vh;z-index:2;width:0;height:0}
+.fc{position:absolute;left:0;bottom:0;width:clamp(140px,17vw,250px);aspect-ratio:3/4;margin-left:calc(clamp(140px,17vw,250px)/-2);transform-origin:50% 120%;transition:transform 1.8s var(--ease);will-change:transform}
+.fc .in{width:100%;height:100%;border-radius:999px 999px 20px 20px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(60,35,15,.65),0 0 0 1px rgba(255,248,232,.7) inset;transition:transform .9s var(--ease)}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc:hover .in{transform:translateY(-16px) scale(1.03)}
+.halo{position:absolute;left:50%;top:-34px;width:118%;height:46px;translate:-50% 0;border:3px solid var(--gold2);border-radius:50%;opacity:0;box-shadow:0 0 22px rgba(217,178,106,.7);transition:opacity 1.2s 1.6s}
+body.ready .fc.c0 .halo{opacity:1}
+.cue{position:absolute;right:max(5vw,18px);bottom:28px;z-index:4;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.cue i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:700px){#hero{padding-top:15svh}#word{font-size:21vw}#fan{bottom:1svh}.live{font-size:12px}.fc{width:48vw;margin-left:-24vw}.cue{display:none}#top .cta .btn{min-height:48px;padding:0 22px}}
+</style>
+<header id="top">
+ <canvas id="dust"></canvas>
+ <div id="hero">
+  <div class="lab">Domlur · Bengaluru · Open till midnight</div>
+  <div id="wordclip"><h1 id="word" aria-label="CremAura">CremAura</h1></div>
+  <p id="tag">Thick. Creamy. Rich. Made slow, served with heart.</p>
+  <div class="cta"><a class="btn f mag" href="#menu">Explore the menu</a><a class="btn mag" href="#build">Build your sundae</a></div>
+  <div class="live"><i></i><span id="closes">Open daily till midnight</span></div>
+ </div>
+ <div id="fan" aria-hidden="true"></div>
+ <div class="cue">Scroll<i></i></div>
+</header>
+
+<style>
+#zoom{height:280vh;position:relative;background:var(--ivory)}
+#zoom .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+#zframe{position:absolute;inset:0;clip-path:inset(22% 34% 18% 34% round 999px 999px 28px 28px);will-change:clip-path}
+#zframe img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform}
+#zframe::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.1),rgba(20,12,6,.55));opacity:var(--dk,0)}
+#zlines{position:relative;z-index:2;text-align:center;color:#fff;pointer-events:none}
+#zlines h2{font-size:min(clamp(48px,9vw,140px),16svh);position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;opacity:0;transform:translateY(40px);transition:opacity .9s,transform 1.1s var(--ease);text-shadow:0 10px 40px rgba(0,0,0,.35)}
+#zlines h2.on{opacity:1;transform:none}
+#zlines h2 em{color:#F2D797}
+#zcap{position:absolute;bottom:7vh;left:0;right:0;text-align:center;z-index:2;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);transition:color .6s}
+@media(max-width:700px){#zframe{clip-path:inset(26% 22% 22% 22% round 999px 999px 24px 24px)}}
+</style>
+<section id="zoom" aria-label="Inside the counter">
+ <div class="stk">
+  <div id="zframe"><img src="img/counter.jpg" alt="CremAura's ice cream counter with fourteen tubs of flavours"></div>
+  <div id="zlines" aria-live="off"><h2>Made <em>slow.</em></h2><h2>Real <em>fruit.</em></h2><h2>Served with <em>heart.</em></h2></div>
+  <div id="zcap">Keep scrolling</div>
+ </div>
+</section>
+
+<style>
+#manifesto{background:var(--cream);text-align:center;padding:clamp(100px,13vw,200px) max(6vw,18px)}
+#manifesto p{max-width:1120px;margin:0 auto;font:400 clamp(34px,5vw,70px)/1.16 "Cormorant Garamond"}
+#manifesto .w{color:rgba(35,24,18,.13);transition:color .5s}
+#manifesto .w.on{color:var(--ink)}#manifesto .w.g.on{color:var(--gold);font-style:italic}
+#manifesto .sig{margin-top:44px}
+</style>
+<section id="manifesto"><p id="mf">Born from a love for craft and flavour, every scoop is churned *slowly,* layered by hand with carefully curated ingredients, and served with *heart.*</p><div class="sig lab">The CremAura promise</div></section>
+
+<style>
+#story{background:var(--ivory)}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,7vw,110px);align-items:center}
+.ph{position:relative}
+.ph{max-width:calc(82svh*.75);justify-self:center;width:100%}
+.arch{position:relative;border-radius:999px 999px 22px 22px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 60px 100px -50px rgba(42,30,22,.65)}
+.arch img{width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0))}
+.arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,248,232,.7);border-radius:999px 999px 12px 12px;pointer-events:none}
+.mini{position:absolute;left:-8%;bottom:-6%;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--ivory);box-shadow:0 30px 50px -20px rgba(42,30,22,.6);transform:translateY(var(--py2,0))}
+.mini img{width:100%;height:100%;object-fit:cover}
+.badge-s{position:absolute;right:-12px;top:12%;width:122px;aspect-ratio:1;border-radius:50%;background:var(--esp);color:var(--cream);display:grid;place-items:center;text-align:center;font:italic 500 19px/1.1 "Cormorant Garamond";box-shadow:0 20px 40px -15px rgba(0,0,0,.5);animation:bob 6s ease-in-out infinite}
+.badge-s b{display:block;font:600 36px/1 "Cormorant Garamond";font-style:normal;color:var(--gold2)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.unveil{clip-path:inset(100% 0 0 0);transition:clip-path 1.9s var(--ease)}.unveil.in{clip-path:inset(0 0 0 0)}
+.st h2{margin:14px 0 26px}.st p{color:var(--mute);font-size:17px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.facts div{border-top:1px solid rgba(160,102,42,.35);padding-top:16px}
+.facts b{display:block;font:500 clamp(34px,4.2vw,50px)/1 "Cormorant Garamond";color:var(--gold);white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.st{grid-template-columns:1fr}.ph{max-width:430px;width:100%;margin:0 auto 30px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.mini{left:-2%}.badge-s{right:0;width:104px}}
+</style>
+<section id="story" class="band">
+ <div class="wrap st">
+  <div class="ph"><div class="arch unveil"><img src="img/mango2.jpg" alt="A tall mango sundae with whipped cream at CremAura" data-par=".1"></div><div class="mini" data-par2=".18"><img src="img/cherry.jpg" alt="A scoop crowned with a cherry"></div><div class="badge-s"><span><b>4.9</b>on Google</span></div></div>
+  <div>
+   <div class="lab rv">Our story</div>
+   <h2 class="split">Frost for the chill, aura for the feeling.</h2>
+   <p class="rv d1">CremAura makes milk-based ice cream in Bengaluru, and the name holds the two things it loves about it. Every scoop, sundae and shake is built from carefully chosen ingredients and rich, nostalgic flavours, then layered by hand.</p>
+   <p class="rv d2">Guests keep coming back for the real fruit: mango, pineapple, litchi and berries go in fresh. The doors stay open till midnight, and after seven the team brings your order out to the car.</p>
+   <div class="facts rv d3"><div><b data-count="4.9" data-dec="1">0</b><span>Google rating</span></div><div><b data-count="504">0</b><span>Reviews</span></div><div><b id="nitems" data-count="45">0</b><span>On the menu</span></div><div><b>12 AM</b><span>Open nightly till</span></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#signatures{position:relative;background:var(--esp);color:var(--cream)}
+#signatures .stk{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#track{display:flex;gap:clamp(18px,2.4vw,34px);padding:0 max(5vw,18px);will-change:transform;align-items:center}
+.intro{flex:0 0 clamp(280px,34vw,480px);padding-right:2vw}
+.intro h2{margin:14px 0 18px}.intro p{color:#c9b799;margin:0 0 26px;max-width:24em}
+.card{flex:0 0 clamp(250px,26vw,370px);position:relative;perspective:900px}
+.card .in3{transition:transform .8s var(--ease);transform-style:preserve-3d}
+.card .im{aspect-ratio:4/5;max-height:58svh;border-radius:999px 999px 20px 20px;overflow:hidden;background:var(--cocoa);position:relative;box-shadow:0 40px 60px -30px rgba(0,0,0,.85)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease);user-select:none;-webkit-user-drag:none}
+.card:hover img{transform:scale(1.08)}
+.card .im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(23,17,13,.75));pointer-events:none}
+.card .im::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,236,190,.3),transparent 45%);opacity:0;transition:opacity .5s;pointer-events:none}.card:hover .im::before{opacity:1}
+.card .pr{position:absolute;top:22px;right:22px;z-index:2;background:rgba(23,17,13,.6);backdrop-filter:blur(8px);border:1px solid rgba(217,178,106,.55);color:var(--gold2);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.card .no{position:absolute;left:24px;bottom:14px;z-index:2;font:italic 500 60px/1 "Cormorant Garamond";color:rgba(243,232,211,.9)}
+.card h3{font-size:clamp(26px,2.4vw,34px);margin:20px 0 6px}.card p{margin:0;color:#c9b799;font-size:15px}
+.endc{flex:0 0 clamp(240px,24vw,340px);aspect-ratio:4/5;max-height:62svh;border-radius:999px 999px 20px 20px;border:1px solid rgba(217,178,106,.4);display:grid;place-items:center;text-align:center;text-decoration:none;color:var(--cream);transition:background .6s}
+.endc:hover{background:rgba(217,178,106,.12)}.endc span{font:italic 500 38px/1.1 "Cormorant Garamond"}.endc i{display:block;font-style:normal;font-size:40px;color:var(--gold2);margin-top:10px}
+.hprog{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:6vh;height:1px;background:rgba(217,178,106,.22)}.hprog i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--gold2);transform-origin:left;transform:scaleX(0)}
+</style>
+<section id="signatures"><div class="drip" data-fill="#FBF6EC" aria-hidden="true"></div>
+ <div class="stk">
+  <div id="track">
+   <div class="intro"><div class="lab">Signatures</div><h2 class="split">The sundaes Bengaluru comes back for</h2><p>Scroll on. Five house favourites, each layered by hand the moment you order.</p></div>
+  </div>
+  <div class="hprog" aria-hidden="true"><i id="hp"></i></div>
+ </div>
+</section>
+
+<style>
+.mq{background:linear-gradient(90deg,#9c6427,#e2c07d,#9c6427);color:var(--esp);overflow:hidden;padding:20px 0;white-space:nowrap;transform:rotate(-1.5deg) scale(1.04)}
+.mq div{display:inline-flex;gap:46px;animation:mq 42s linear infinite;font:italic 500 34px "Cormorant Garamond";padding-left:46px}
+.mq span::after{content:"✦";font-style:normal;font-size:14px;margin-left:46px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div style="overflow:hidden;padding:16px 0;margin:-16px 0;position:relative;z-index:3"><div class="mq" aria-hidden="true"><div id="mqt"></div></div></div>
+
+<style>
+#flavours{--fc:#F3E6C4;background:color-mix(in srgb,var(--fc) 26%,#FBF6EC);transition:background 1s var(--ease)}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.fx h2{margin:14px 0 16px}.fx>div>p{color:var(--mute);margin:0 0 28px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(35,24,18,.16);background:rgba(255,255,255,.6);font:500 14px Inter;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .4s var(--ease)}
+.chips button i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
+.chips button:hover{transform:translateY(-2px)}
+.chips button[aria-pressed=true]{background:var(--esp);color:var(--cream);border-color:var(--esp)}
+.scoopwrap{position:relative;text-align:center}
+#scoop{width:min(420px,80%);max-height:58svh;height:auto;overflow:visible;filter:drop-shadow(0 40px 40px rgba(60,35,15,.3))}
+#scoop .sc{fill:var(--fc);transition:fill 1s var(--ease)}
+#scoop #sv-bob{animation:bob 5s ease-in-out infinite;transform-box:fill-box}
+#fname{font:500 clamp(40px,5.4vw,72px)/1 "Cormorant Garamond";margin:10px 0 6px;min-height:1em}
+#fprice{font:600 18px Inter;color:var(--gold)}
+#fname.sw{animation:sw .8s var(--ease)}@keyframes sw{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+@media(max-width:860px){.fx{grid-template-columns:1fr}.scoopwrap{order:-1}#scoop{width:min(300px,70%)}}
+</style>
+<section id="flavours" class="band">
+ <div class="wrap fx">
+  <div>
+   <div class="lab rv">The scoop counter</div>
+   <h2 class="split">Pick a flavour, any flavour</h2>
+   <p class="rv d1">Eighteen scoops on the counter, from vanilla to tender coconut and the house favourite chikku almond. Tap one to see it.</p>
+   <div class="chips rv d2" id="chips" role="group" aria-label="Scoop flavours"></div>
+  </div>
+  <div class="scoopwrap rv d1">
+   <svg id="scoop" viewBox="0 0 300 380" aria-hidden="true">
+    <defs>
+     <linearGradient id="sv-cone" x1="0" x2="1"><stop offset="0" stop-color="#7a4419"/><stop offset=".5" stop-color="#c4884a"/><stop offset="1" stop-color="#6a3a14"/></linearGradient>
+     <radialGradient id="sv-shine" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient>
+     <pattern id="sv-h" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V16M0 0H16" stroke="#4a2810" stroke-width="2" opacity=".5"/></pattern>
+    </defs>
+    <ellipse cx="150" cy="368" rx="70" ry="8" fill="#3a2414" opacity=".15"/>
+    <path d="M86 196 L214 196 L158 360 Q150 374 142 360 Z" fill="url(#sv-cone)"/><path d="M86 196 L214 196 L158 360 Q150 374 142 360 Z" fill="url(#sv-h)"/>
+    <g id="sv-bob">
+     <path class="sc" d="M70 198 C60 150 96 92 150 92 C206 92 242 150 230 198 C220 214 206 206 196 218 C186 230 172 212 160 222 C146 234 136 214 124 222 C110 232 98 212 86 216 C74 220 72 208 70 198Z"/>
+     <path d="M70 198 C60 150 96 92 150 92 C206 92 242 150 230 198 C220 214 206 206 196 218 C186 230 172 212 160 222 C146 234 136 214 124 222 C110 232 98 212 86 216 C74 220 72 208 70 198Z" fill="url(#sv-shine)"/>
+     <circle cx="150" cy="78" r="16" fill="#c1272d"/><path d="M152 64 Q160 40 176 30" stroke="#5a3b1a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="145" cy="72" r="5" fill="#fff" opacity=".6"/>
+    </g>
+   </svg>
+   <div id="fname">Vanilla</div><div id="fprice">₹79 a scoop</div>
+  </div>
+ </div>
+</section>
+
+<style>
+#build{background:var(--ivory);position:relative}
+.bx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.bvis{position:sticky;top:80px;max-height:calc(100svh - 100px);text-align:center;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--cream) 70%);border-radius:999px 999px 28px 28px;padding:30px 20px 26px;border:1px solid rgba(160,102,42,.2)}
+#bsvg{width:min(320px,80%);max-height:46svh;height:auto;overflow:visible;filter:drop-shadow(0 30px 30px rgba(60,35,15,.25))}
+#bsvg .drop{animation:drop .9s var(--ease) both}@keyframes drop{0%{transform:translateY(-240px);opacity:0}60%{transform:translateY(10px);opacity:1}100%{transform:none}}
+#bsvg .pop{animation:popin .7s var(--ease) both;transform-box:fill-box;transform-origin:center}@keyframes popin{from{transform:scale(0);opacity:0}}
+.btotal span{display:block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:8px}
+.btotal b{display:block;font:500 54px/1.1 "Cormorant Garamond"}
+.btotal small{display:block;color:var(--mute);font-size:13px;max-width:26em;margin:4px auto 0}
+#bdesc{font:italic 400 20px/1.3 "Cormorant Garamond";min-height:1.3em;margin:6px 0 0}
+.bctl h2{margin:14px 0 14px}.bctl>p{color:var(--mute);margin:0 0 26px}
+.bstep{padding:22px 0;border-top:1px solid rgba(160,102,42,.22)}
+.bstep h3{font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 14px;display:flex;justify-content:space-between}
+.bstep h3 span{color:var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(35,24,18,.16);background:#fff;font:500 14px Inter;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .4s var(--ease)}
+.opts button i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
+.opts button small{color:var(--mute);font-size:12px}
+.opts button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.opts button[aria-pressed=true]{background:var(--esp);color:var(--cream);border-color:var(--esp)}.opts button[aria-pressed=true] small{color:var(--gold2)}
+.bact{display:flex;flex-wrap:wrap;gap:10px;padding-top:24px;border-top:1px solid rgba(160,102,42,.22)}
+.bact .btn{min-height:48px;padding:0 22px}
+#btoast{margin:14px 0 0;font-size:14px;color:var(--gold);min-height:1.4em}
+@media(max-width:860px){.bx{grid-template-columns:1fr}.bvis{position:relative;top:0;padding:18px 14px}#bsvg{width:52%}.btotal b{font-size:42px}}
+</style>
+<section id="build" class="band">
+ <div class="wrap bx">
+  <div class="bvis rv">
+   <svg id="bsvg" viewBox="0 0 300 430" aria-label="Your sundae, drawn live" role="img">
+    <defs>
+     <linearGradient id="bv-cone" x1="0" x2="1"><stop offset="0" stop-color="#7a4419"/><stop offset=".5" stop-color="#c4884a"/><stop offset="1" stop-color="#6a3a14"/></linearGradient>
+     <pattern id="bv-h" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V16M0 0H16" stroke="#4a2810" stroke-width="2" opacity=".5"/></pattern>
+     <radialGradient id="bv-sh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>
+     <linearGradient id="bv-glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset=".8" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+    </defs>
+    <ellipse cx="150" cy="420" rx="80" ry="8" fill="#3a2414" opacity=".13"/>
+    <g id="bjelly"></g><g id="bbase"></g><g id="bscoops"></g><g id="btops"></g>
+   </svg>
+   <p id="bdesc"></p>
+   <div class="btotal"><span>Scoops total</span><b id="bprice">₹0</b><small>Scoop prices from the CremAura menu. Toppings are priced at the counter.</small></div>
+  </div>
+  <div class="bctl">
+   <div class="lab rv">Build your own</div>
+   <h2 class="split">Your sundae, your way</h2>
+   <p class="rv d1">Pick a base, up to three scoops and the finishing touches. Watch it come together, then send it to CremAura or a friend.</p>
+   <div class="bstep rv d1"><h3>1. Serve it in</h3><div class="opts" id="obase"></div></div>
+   <div class="bstep rv d2"><h3>2. Choose scoops <span id="scount">0 of 3</span></h3><div class="opts" id="oscoop"></div></div>
+   <div class="bstep rv d2"><h3>3. Finish with</h3><div class="opts" id="otop"></div></div>
+   <div class="bact rv d3"><button class="btn f mag" id="bdm">Send to CremAura</button><a class="btn mag" id="bwa" href="https://wa.me/">Share on WhatsApp</a><button class="btn" id="bcopy">Copy order</button><button class="btn" id="breset">Start again</button></div>
+   <p id="btoast" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+#rails{background:var(--ivory);padding:clamp(70px,8vw,120px) 0;overflow:hidden}
+#rails .hd{text-align:center;padding:0 18px;margin-bottom:46px}
+.rail{display:flex;gap:18px;width:max-content;will-change:transform}
+.rail+.rail{margin-top:18px}
+.rail figure{margin:0;height:clamp(180px,24vw,320px);aspect-ratio:var(--ar,3/4);border-radius:20px;overflow:hidden;flex:none;cursor:zoom-in;position:relative}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.rail figure:hover img{transform:scale(1.07)}
+</style>
+<section id="rails" aria-label="Photos from CremAura">
+ <div class="hd"><div class="lab rv">Seen at CremAura</div><h2 class="split" style="margin-top:12px">Every table, a little celebration</h2></div>
+ <div class="rail" id="r1"></div><div class="rail" id="r2"></div>
+</section>
+
+<style>
+#menu{background:var(--cream)}
+#menu .hd{text-align:center;max-width:740px;margin:0 auto 46px}#menu .hd h2{margin:12px 0 14px}#menu .hd p{color:var(--mute);margin:0}
+.msearch{display:flex;justify-content:center;margin:0 auto 18px;max-width:420px;position:relative}.msearch input{width:100%;min-height:50px;border-radius:99px;border:1px solid rgba(160,102,42,.3);background:rgba(255,255,255,.7);padding:0 22px 0 48px;font:16px Inter;color:var(--ink);outline:none;transition:border-color .4s,box-shadow .4s}.msearch input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,178,106,.25)}.msearch svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2}
+.it .cat{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:4px}.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px 0}
+.tabs{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 auto 50px;width:fit-content;max-width:100%;padding:6px;border-radius:99px;background:rgba(255,255,255,.6);border:1px solid rgba(160,102,42,.22);backdrop-filter:blur(8px)}
+.tabs button{position:relative;z-index:1;min-height:46px;padding:0 22px;border-radius:99px;border:0;background:transparent;font:500 14px Inter;color:var(--ink);cursor:pointer;transition:color .5s}
+.tabs button[aria-selected=true]{color:var(--cream)}
+#pill{position:absolute;z-index:0;border-radius:99px;background:var(--esp);transition:all .6s var(--ease)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 72px;max-width:1080px;margin:0 auto}
+.it{padding:20px 0;border-bottom:1px solid rgba(160,102,42,.22);opacity:0;transform:translateY(18px);animation:up .8s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.it .row{display:flex;align-items:baseline;gap:12px}.it h3{font-size:27px;transition:color .4s,transform .5s var(--ease)}.it:hover h3{color:var(--gold);transform:translateX(6px)}
+.it .dots{flex:1;border-bottom:1px dotted rgba(160,102,42,.55);transform:translateY(-6px)}
+.it .p{font:600 16px Inter;color:var(--gold);white-space:nowrap}.it p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.note{text-align:center;margin-top:38px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}.tabs{border-radius:24px}#pill{display:none}.tabs button[aria-selected=true]{background:var(--esp)}}
+</style>
+<section id="menu" class="band">
+ <div class="wrap">
+  <div class="hd"><div class="lab rv">The menu</div><h2 class="split">Every scoop, every layer</h2><p class="rv d2">Prices as listed by CremAura on Google. Vegetarian throughout.</p></div>
+  <div class="msearch rv d2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="msearch" type="search" placeholder="Search the menu, try mango or fudge" aria-label="Search the menu"></div>
+  <div class="tabs rv d2" role="tablist" id="tabs"><span id="pill"></span></div>
+  <div class="mgrid" id="mgrid" role="tabpanel"></div>
+  <p class="note">Also ask for Chilli Guava, Muskmelon, Dulce de Leche, Passion Fruit with jellies and the 500 ml Black Currant tub (₹445).</p>
+ </div>
+</section>
+
+<style>
+#gallery{background:var(--ivory)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
+.gl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(120px,14vw,190px);gap:16px}
+.gl figure{margin:0;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--cream)}
+.gl img{width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.gl figure:hover img{transform:scale(1.07)}
+.gl figcaption{position:absolute;left:18px;bottom:14px;color:#fff;font:italic 500 23px "Cormorant Garamond";text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.g1{grid-column:span 5;grid-row:span 3;border-radius:999px 999px 20px 20px!important}.g2{grid-column:span 4;grid-row:span 2}.g3{grid-column:span 3;grid-row:span 2}.g4{grid-column:span 3;grid-row:span 2}.g5{grid-column:span 4;grid-row:span 2}.g6{grid-column:span 5;grid-row:span 2}.g7{grid-column:span 7;grid-row:span 2}
+@media(max-width:760px){.gl{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.gl figure{aspect-ratio:1;grid-column:auto!important;grid-row:auto!important}.g1{grid-column:span 2!important;aspect-ratio:4/5!important}.g7,.g6{grid-column:span 2!important;aspect-ratio:16/10!important}}
+#lb{position:fixed;inset:0;z-index:99;background:rgba(15,11,8,.94);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;padding:4vw}
+#lb.on{opacity:1;visibility:visible}
+#lb img{max-height:82vh;max-width:92vw;border-radius:16px;transform:scale(.92);transition:transform .8s var(--ease);box-shadow:0 40px 80px rgba(0,0,0,.6)}#lb.on img{transform:none}
+#lb p{position:absolute;bottom:3vh;left:0;right:0;text-align:center;color:var(--cream);font:italic 500 24px "Cormorant Garamond";margin:0}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(217,178,106,.5);background:rgba(23,17,13,.5);color:var(--gold2);font-size:20px;cursor:pointer}
+#lbx{top:20px;right:20px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
+</style>
+<section id="gallery" class="band">
+ <div class="wrap">
+  <div class="sh"><div><div class="lab rv">Gallery</div><h2 class="split" style="margin-top:12px">A quiet corner for something sweet</h2></div><p class="rv d2" style="color:var(--mute);margin:0">Tap any photo to see it full size.</p></div>
+  <div class="gl" id="gal"></div>
+ </div>
+</section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbi" alt=""><p id="lbc"></p><button id="lbx" aria-label="Close">✕</button><button id="lbp" aria-label="Previous photo">←</button><button id="lbn" aria-label="Next photo">→</button></div>
+
+<style>
+#reviews{background:var(--cream);text-align:center;overflow:hidden}
+.stars{color:var(--gold);letter-spacing:6px;font-size:20px;margin:18px 0 0}
+.rmq{margin-top:56px;display:flex;width:max-content;gap:22px;animation:mq 60s linear infinite}
+.rmq:hover{animation-play-state:paused}
+.rmq figure{margin:0;width:min(380px,78vw);padding:36px 32px;background:var(--ivory);border-radius:24px;border:1px solid rgba(160,102,42,.2);text-align:left;position:relative;flex:none;transition:transform .7s var(--ease),box-shadow .7s}
+.rmq figure::before{content:"“";position:absolute;top:-6px;right:26px;font:500 110px/1 "Cormorant Garamond";color:rgba(160,102,42,.18)}
+.rmq figure:hover{transform:translateY(-8px);box-shadow:0 34px 56px -32px rgba(42,30,22,.5)}
+.rmq blockquote{margin:0 0 18px;font:italic 400 24px/1.35 "Cormorant Garamond"}.rmq figcaption{font-size:13px;color:var(--mute)}
+.rmq .st5{color:var(--gold);letter-spacing:3px;font-size:13px;margin-bottom:12px}
+</style>
+<section id="reviews" class="band" style="padding-inline:0">
+ <div class="wrap" style="padding:0 18px"><div class="lab rv">Guest notes</div><h2 class="rv d1" style="margin-top:12px">Rated <span class="gold">4.9</span> by 504 guests</h2><div class="stars rv d2">★★★★★</div></div>
+ <div class="rmq" id="rmq"></div>
+</section>
+
+<style>
+#party{background:var(--cream);position:relative}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.pg h2{margin:14px 0 18px}.pg>div>p{color:var(--mute);margin:0 0 20px;max-width:30em}
+.pimg{border-radius:999px 999px 22px 22px;overflow:hidden;aspect-ratio:4/5;max-height:min(620px,80svh);max-width:calc(80svh*.8);justify-self:center;width:100%;box-shadow:0 50px 90px -50px rgba(42,30,22,.6)}.pimg img{width:100%;height:120%;object-fit:cover;transform:translateY(var(--py,0))}
+form.pf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.pf label{display:grid;gap:6px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pf .w{grid-column:1/-1}
+.pf input,.pf select,.pf textarea{min-height:50px;border-radius:14px;border:1px solid rgba(160,102,42,.3);background:rgba(255,255,255,.75);padding:12px 16px;font:16px Inter;color:var(--ink);text-transform:none;letter-spacing:0;outline:none;transition:border-color .4s,box-shadow .4s}
+.pf textarea{min-height:96px;resize:vertical}
+.pf input:focus,.pf select:focus,.pf textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,178,106,.25)}
+.pf .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#pmsg{grid-column:1/-1;margin:0;color:var(--gold);font-size:14px;min-height:1.4em}
+@media(max-width:860px){.pg{grid-template-columns:1fr}.pimg{max-width:420px;width:100%;margin:0 auto}form.pf{grid-template-columns:1fr}}
+</style>
+<section id="party" class="band">
+ <div class="wrap pg">
+  <div class="pimg unveil"><img src="img/duo.jpg" alt="Two sundaes shared at a CremAura table" data-par=".08"></div>
+  <div>
+   <div class="lab rv">Parties &amp; offices</div>
+   <h2 class="split">Bring the sundaes to your celebration</h2>
+   <p class="rv d1">CremAura has served team dessert breaks and birthdays across Domlur and Indiranagar. Planning a celebration? Send them a message with the date, number of guests and favourite flavours, and they will put together the scoops.</p>
+   <div class="rv d2" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px">
+    <a class="btn f mag" href="https://ig.me/m/cremaura_icecream"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Message us on Instagram</a>
+    <span style="font-size:13px;color:var(--mute)">@cremaura_icecream</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#visit{background:var(--esp);color:var(--cream);position:relative;overflow:hidden}
+#visit::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;border-radius:50%;border:1px solid rgba(217,178,106,.18);box-shadow:0 0 0 80px rgba(217,178,106,.03),0 0 0 160px rgba(217,178,106,.02)}
+.vg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);align-items:center;position:relative}
+.vg h2{margin:12px 0 30px}
+.info{display:grid;gap:24px;margin:0}
+.info div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding-bottom:22px;border-bottom:1px solid rgba(217,178,106,.2)}
+.info dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);padding-top:4px}
+.info dd{margin:0;font:400 24px/1.35 "Cormorant Garamond"}
+.vg .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.vg .btn:not(.f){color:var(--cream);border-color:rgba(217,178,106,.6);background:transparent}
+.badge{justify-self:center;width:min(380px,80vw,60svh);aspect-ratio:1;position:relative}
+.badge img{width:100%;border-radius:50%;box-shadow:0 0 0 1px rgba(217,178,106,.4),0 50px 90px -30px rgba(0,0,0,.8)}
+.badge svg{position:absolute;inset:-44px;width:calc(100% + 88px);height:calc(100% + 88px);animation:spin 40s linear infinite}
+.badge text{font:600 11px Inter;letter-spacing:.42em;fill:var(--gold2)}
+@keyframes spin{to{rotate:360deg}}
+@media(max-width:860px){.vg{grid-template-columns:1fr}.badge{order:-1;width:min(250px,60vw)}.info div{grid-template-columns:1fr;gap:4px}}
+footer{background:#0f0b08;color:#a8977d;padding:clamp(60px,8vw,100px) max(5vw,18px) 40px;font-size:13px;overflow:hidden}
+#big{font:600 clamp(70px,19vw,300px)/.85 "Cormorant Garamond";letter-spacing:-.03em;text-align:center;margin:0 0 50px;color:transparent;-webkit-text-stroke:1px rgba(217,178,106,.45);background:linear-gradient(90deg,#9c6427,#f2d797,#9c6427) 0 0/0% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-size 2.4s var(--ease)}
+#big.in{background-size:100% 100%}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;border-top:1px solid rgba(217,178,106,.18);padding-top:28px}
+footer a{color:var(--gold2);text-decoration:none}
+</style>
+<section id="visit" class="band"><div class="drip" data-fill="#F3E8D3" aria-hidden="true"></div>
+ <div class="wrap vg">
+  <div>
+   <div class="lab rv">Visit us</div>
+   <h2 class="split">Tonight, stop by for a scoop</h2>
+   <dl class="info rv d2">
+    <div><dt>Address</dt><dd>540, Krishna Reddy Layout, Amarjyoti Layout, Domlur, Bengaluru 560071</dd></div>
+    <div><dt>Landmark</dt><dd>Opposite Embassy Golf Links Tech Park, on the Indiranagar–Koramangala Ring Road</dd></div>
+    <div><dt>Hours</dt><dd>Open daily till 12 AM · car delivery after 7 PM<br><span id="closes2" style="font:500 14px Inter;color:var(--gold2)"></span></dd></div>
+   </dl>
+   <div class="cta rv d3">
+    <a class="btn f mag" href="https://www.google.com/maps/search/?api=1&amp;query=CremAura+Desserts+and+Ice+Creams+Domlur+Bengaluru">Get directions</a>
+    <a class="btn mag" href="https://www.instagram.com/cremaura_icecream/">Instagram</a>
+    <a class="btn mag" href="https://www.swiggy.com/city/bangalore/cremella-ice-creams-indiranagar-rest1101021">Swiggy</a>
+    <a class="btn mag" href="https://www.zomato.com/bangalore/cremella-ice-cream-domlur-bangalore/order">Zomato</a>
+   </div>
+  </div>
+  <div class="badge rv d1"><svg viewBox="0 0 468 468" aria-hidden="true"><defs><path id="sv-cp" d="M234 234m-209 0a209 209 0 1 1 418 0a209 209 0 1 1-418 0"/></defs><text><textPath href="#sv-cp">THICK · CREAMY · RICH · MADE SLOW · SERVED WITH HEART · </textPath></text></svg><img src="img/logo.png" alt="CremAura Ice Cream round logo"></div>
+ </div>
+</section>
+<footer><div id="big" aria-hidden="true">CremAura</div><div class="wrap"><span>Desserts &amp; Ice Creams · Domlur, Bengaluru</span><a href="https://www.instagram.com/cremaura_icecream/">@cremaura_icecream</a><span>© 2026 CremAura</span></div></footer>
+
+<a class="fab" id="fab" href="#visit"><img src="img/logo.png" alt="">Visit tonight</a>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+/* ===== EDIT HERE: CremAura's contact details =====
+   whatsapp: country code + number, digits only, e.g. '919876543210'
+   email:    e.g. 'hello@cremaura.in'
+   Enquiries go to WhatsApp if a number is set, otherwise email, otherwise Instagram. */
+const CONTACT={whatsapp:'',email:'',instagram:'cremaura_icecream'};
+const FAN=['fudge','pineapple','berry','mango2','cherry'];
+const SIG=[
+ {n:'Gud Bud',p:229,img:'berry',d:'Assorted ice creams, jelly, dry fruits and crunchy wafers, piled high in a tall glass.'},
+ {n:'Mango Madness',p:170,img:'mango2',d:'Mango ice cream and fresh cream, crowned with fresh mango pieces.'},
+ {n:'Pineapple Pearl',p:140,img:'pineapple',d:'Fresh pineapple layered with pineapple ice cream and a swirl of cream.'},
+ {n:'Gudbud, Chilli Guava',p:229,img:'drycocktail',d:'The house Gudbud with a scoop of the cult chilli guava on top.'},
+ {n:'Hot Chocolate Fudge',p:130,img:'fudge',d:'Warm, glossy fudge poured over a scoop of slow-churned ice cream.'}
+];
+const GAL=[['g1','berry','Gud Bud, up close'],['g2','counter','Fourteen flavours, one counter'],['g3','pinepearl','Honey & almond'],['g4','royale','A tall classic'],['g5','mango','Mango, layered'],['g6','duo','Sundaes for two'],['g7','store_day','The garden porch']];
+const R1=[['berry','3/4'],['flavours','16/9'],['mango2','3/4'],['cherry','3/4'],['counter2','4/3'],['pineapple','3/4'],['wall','16/9'],['fudge','3/4']];
+const R2=[['choc','9/16'],['royale','9/16'],['duo','3/2'],['mango3','3/4'],['store_day','2/1'],['pinepearl','3/4'],['counter','4/3'],['drycocktail','3/4']];
+const MENU={
+ 'Scoops':[['Vanilla',79],['Strawberry',79],['Black Currant',89],['Chocolate',89],['Mango',89],['Turkish Delight',89],['Butter Scotch',89],['Swiss Coffee',99],['English Toffee',99],['Dry Fruit',99],['Chikku Almond',99],['Fig ’O’ Honey',99],['Cappuccino',99],['Setapal',100],['Chocolate Choco Chip',100],['Tender Coconut',110],['Red Velvet',110],['Crazy Choco Malt',110]],
+ 'Fruit Sundaes':[['Apricot Creme',130,'Creamy vanilla topped with apricot and fresh cream'],['Mango Melody',139,'Two scoops of vanilla, fresh mango and fresh cream'],['Pineapple Pearl',140,'Fresh pineapple layered with pineapple ice cream and cream'],['Banana Split',150,'Banana, ice cream scoops, chocolate sauce, nuts and a cherry'],['Litchi Rich',160,'Juicy litchis with vanilla ice cream and fresh cream'],['Mango Madness',170,'Mango ice cream and cream, topped with fresh mango'],['Strawberry & Chocolate Mud',180,'Strawberry and chocolate layers, fresh strawberries, chocolate sauce'],['Berry Berry Blast',180,'Blueberries, strawberries, raspberries and rich ice cream layers'],['Dry Fruit Cocktail',180,'Several ice creams loaded with almonds, cashews, raisins, pistachios'],['The Royale Fruit',180,'Seasonal fruits, nuts, ice cream and a hint of honey'],['Gud Bud',229,'Assorted ice creams, jelly, dry fruits and crunchy wafers']],
+ 'Milk Shakes':[['Banana',100,'With fresh banana pieces'],['Vanilla',110],['Strawberry',110],['Mango',110,'With fresh mango pieces'],['Cold Coffee',120],['Vanilla Brownie',120],['Choco Brownie',null],['Red Velvet',140],['Thick Choco Malt',150]],
+ 'Chocolate Sundaes':[['Cup Cake',120,'Vanilla ice cream and cupcake with sprinkles and chocolate sauce'],['Hot Chocolate Fudge',130,'Warm fudge poured over ice cream, finished with nuts'],['Almond Fudge',150,'Roasted almonds, creamy ice cream and a caramel drizzle'],['Sizzling Brownie',180,'Fudgy brownie on a sizzling plate with vanilla and chocolate sauce'],['Death By Chocolate',190,'Vanilla, choco chips, brownie bits, crushed nuts and hot fudge'],['Choco Chip Craze',229,'Choco chip ice cream, white choco chips and fresh cream'],['Coffee Paradis',239,'Coffee ice cream, crushed biscuits and fresh cream']]
+};
+const FCOL={'Vanilla':'#F3E3B8','Strawberry':'#F2A3B3','Black Currant':'#6E3A70','Chocolate':'#5A3522','Mango':'#F6B13A','Turkish Delight':'#E79AB4','Butter Scotch':'#E4AE5C','Swiss Coffee':'#B3865F','English Toffee':'#C4884A','Dry Fruit':'#DCC394','Chikku Almond':'#C79C72','Fig ’O’ Honey':'#B47D66','Cappuccino':'#A77A58','Setapal':'#EEE4CC','Chocolate Choco Chip':'#6A4130','Tender Coconut':'#F5F0E2','Red Velvet':'#A8323C','Crazy Choco Malt':'#4E2E1E'};
+const REV=[['Fabulous fruit flavours with real fruit and no syrup.','Pragathi P.'],['Nice ambience, good ice cream flavors & fruit sundaes.','Sujith C.'],['Chikku Almond Bites is a must to taste.','SA Production'],['Great choice of flavours, from chocolate to fresh fruits.','Achirava R.'],['Delicious ice cream in natural flavours… Loved the ice cream.','Akshay K.'],['Had the litchi rich and gud bud ice cream. It was very good and tasty.','Shailene B.'],['Good place with quality ice cream and multiple combo options.','Akash A.']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* hero wordmark letters + fan */
+const word=$('#word');word.innerHTML=[...'CremAura'].map((c,i)=>`<span class="ch" style="--i:${i}">${c}</span>`).join('');
+$('#fan').innerHTML=FAN.map((f,i)=>`<div class="fc c${i-2}" data-i="${i-2}"><div class="in"><img src="img/${f}.jpg" alt=""></div>${i===2?'<div class="halo"></div>':''}</div>`).join('');
+const fcs=$$('.fc');let fanOpen=0,mxn=0,myn=0;
+const layFan=(sp,dy)=>{const w=fcs[0].offsetWidth,gap=Math.min(innerWidth*(innerWidth<700?.21:.16),210)*sp;fcs.forEach(c=>{const i=+c.dataset.i,a=Math.abs(i);c.style.transform=`translate(${i*gap+mxn*(10+a*14)}px,${(fanOpen?a*a*14+a*16:innerHeight*.7)+dy+myn*(6+a*6)}px) rotate(${i*8*sp*fanOpen}deg)`;c.style.zIndex=10-a})};
+
+/* split headings, manifesto */
+$$('.split').forEach(h=>{let i=0;h.innerHTML=h.textContent.split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join(' ')});
+const mf=$('#mf');mf.innerHTML=mf.textContent.split(' ').map(w=>`<span class="w${/\*/.test(w)?' g':''}">${esc(w.replace(/\*/g,''))}</span>`).join(' ');
+const words=$$('#mf .w');
+
+/* signatures track */
+const track=$('#track');
+track.insertAdjacentHTML('beforeend',SIG.map((s,i)=>`<article class="card"><div class="in3"><div class="im"><span class="pr">₹${s.p}</span><span class="no">0${i+1}</span><img src="img/${s.img}.jpg" alt="${esc(s.n)}" draggable="false"></div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p></div></article>`).join('')+`<a class="endc" href="#menu"><span>See the full menu<i>→</i></span></a>`);
+const sigSec=$('#signatures');let trackMax=0;
+const sizeSig=()=>{trackMax=Math.max(0,track.scrollWidth-innerWidth);sigSec.style.height=(innerHeight+trackMax)+'px'};
+if(fine)$$('.card').forEach(c=>{const t=c.querySelector('.in3'),im=c.querySelector('.im');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform=`rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*9}deg)`;im.style.setProperty('--mx',x*100+'%');im.style.setProperty('--my',y*100+'%')});c.addEventListener('pointerleave',()=>t.style.transform='')});
+
+/* marquee */
+const flav=['Tender Coconut','Fig ’O’ Honey','Chilli Guava','Red Velvet','Chikku Almond','Turkish Delight','Muskmelon','Crazy Choco Malt','Dulce de Leche','Swiss Coffee'];
+$('#mqt').innerHTML=[...flav,...flav].map(f=>`<span>${f}</span>`).join('');
+
+/* flavour picker */
+const scoops=MENU['Scoops'],chips=$('#chips'),fsec=$('#flavours'),fname=$('#fname'),fprice=$('#fprice');
+chips.innerHTML=scoops.map((s,i)=>`<button aria-pressed="${i===0}" data-i="${i}" style="--c:${FCOL[s[0]]}"><i></i>${esc(s[0])}</button>`).join('');
+let fi=0,auto=true;
+const pick=i=>{fi=i;const s=scoops[i];fsec.style.setProperty('--fc',FCOL[s[0]]);fname.textContent=s[0];fprice.textContent=`₹${s[1]} a scoop`;fname.classList.remove('sw');void fname.offsetWidth;fname.classList.add('sw');chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))};
+chips.onclick=e=>{const b=e.target.closest('button');if(b){auto=false;pick(+b.dataset.i)}};
+if(!reduce)setInterval(()=>{if(auto&&fsec.getBoundingClientRect().top<innerHeight&&fsec.getBoundingClientRect().bottom>0)pick((fi+1)%scoops.length)},2600);
+
+/* rails */
+const rail=(el,arr)=>{el.innerHTML=[...arr,...arr].map(([f,ar])=>`<figure style="--ar:${ar}" data-src="${f}"><img src="img/${f}.jpg" alt=""></figure>`).join('')};
+rail($('#r1'),R1);rail($('#r2'),R2);
+
+/* menu */
+const tabs=$('#tabs'),grid=$('#mgrid'),pill=$('#pill'),keys=Object.keys(MENU);
+$('#nitems').dataset.count=keys.reduce((n,k)=>n+MENU[k].length,0);
+tabs.insertAdjacentHTML('beforeend',keys.map((k,i)=>`<button role="tab" aria-selected="${i===0}">${k}</button>`).join(''));
+const movePill=()=>{const b=tabs.querySelector('[aria-selected=true]');if(!b)return;Object.assign(pill.style,{left:b.offsetLeft+'px',top:b.offsetTop+'px',width:b.offsetWidth+'px',height:b.offsetHeight+'px'})};
+const show=k=>{grid.innerHTML=MENU[k].map((m,i)=>`<div class="it" style="animation-delay:${i*45}ms"><div class="row"><h3>${esc(m[0])}</h3><span class="dots"></span><span class="p">${m[1]?'₹'+m[1]:'Ask in store'}</span></div>${m[2]?`<p>${esc(m[2])}</p>`:''}</div>`).join('');tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===k));movePill()};
+tabs.onclick=e=>{const b=e.target.closest('button');if(b){show(b.textContent);try{localStorage.setItem('ca-tab',b.textContent)}catch(_){}}};
+let saved=null;try{saved=localStorage.getItem('ca-tab')}catch(_){}
+show(keys.includes(saved)?saved:keys[0]);const tro=new ResizeObserver(movePill);tro.observe(tabs);
+
+/* gallery + lightbox (also rails) */
+$('#gal').innerHTML=GAL.map((g,i)=>`<figure class="${g[0]} unveil" data-src="${g[1]}" data-cap="${esc(g[2])}"><img src="img/${g[1]}.jpg" alt="${esc(g[2])}"><figcaption>${esc(g[2])}</figcaption></figure>`).join('');
+const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let list=[],li=0,lenis=null;
+const open=(l,i)=>{list=l;li=(i+l.length)%l.length;lbi.src=`img/${l[li].src}.jpg`;lbi.alt=l[li].cap||'CremAura photo';lbc.textContent=l[li].cap||'';lb.classList.add('on');lenis&&lenis.stop()};
+const close=()=>{lb.classList.remove('on');lenis&&lenis.start()};
+const bind=(sel)=>{const figs=$$(sel),l=figs.map(f=>({src:f.dataset.src,cap:f.dataset.cap}));figs.forEach((f,i)=>f.addEventListener('click',()=>open(l,i)))};
+bind('#gal figure');bind('#r1 figure');bind('#r2 figure');
+$('#lbx').onclick=close;$('#lbp').onclick=()=>open(list,li-1);$('#lbn').onclick=()=>open(list,li+1);
+lb.onclick=e=>{if(e.target===lb)close()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(list,li+1);if(e.key==='ArrowLeft')open(list,li-1)});
+
+/* reviews */
+const rv=REV.map(r=>`<figure><div class="st5">★★★★★</div><blockquote>“${esc(r[0])}”</blockquote><figcaption>${esc(r[1])} · Google review</figcaption></figure>`).join('');$('#rmq').innerHTML=rv+rv;
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(count)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.split,#big').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 10% 0px'});$$('.unveil').forEach(el=>io2.observe(el));
+const sweep=()=>$$('.rv:not(.in),.unveil:not(.in),.split:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')});addEventListener('load',()=>setTimeout(sweep,2600));addEventListener('scroll',()=>{clearTimeout(sweep._t);sweep._t=setTimeout(sweep,250)},{passive:true});
+function count(el){const t=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1800),v=t*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* smooth scroll */
+try{if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.3,easing:t=>1-Math.pow(1-t,4),smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&$(t)){e.preventDefault();document.body.classList.remove('open');lenis.start();lenis.scrollTo(t,{offset:t==='#signatures'?0:-60})}}))}}catch(_){lenis=null}
+if(!lenis)document.documentElement.style.scrollBehavior='smooth';
+
+/* scroll scenes */
+const nav=$('#nav'),hero=$('#hero'),bar=$('#bar'),zoom=$('#zoom'),zf=$('#zframe'),zimg=$('#zframe img'),zl=$$('#zlines h2'),zcap=$('#zcap'),hp=$('#hp'),r1=$('#r1'),r2=$('#r2'),rails=$('#rails');
+const pars=$$('[data-par]'),pars2=$$('[data-par2]');let lastY=0,tick=false;
+const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight||1))};
+const onScroll=()=>{const y=scrollY,H=innerHeight;
+ nav.classList.toggle('solid',y>H*.6);nav.classList.toggle('hide',y>H&&y>lastY+2&&!document.body.classList.contains('open'));lastY=y;
+ bar.style.transform=`scaleX(${y/(document.documentElement.scrollHeight-H)||0})`;
+ const hk=clamp(y/H);
+ if(!reduce){hero.style.transform=`translateY(${y*.35}px) scale(${1-hk*.12})`;hero.style.opacity=1-hk*1.2;if(fanOpen)layFan(1+hk*.9,hk*H*.25)}
+ /* zoom */
+ const zp=prog(zoom),e=1-Math.pow(1-clamp(zp/.55),3);
+ const mob=innerWidth<700,t0=mob?26:22,s0=mob?22:34,b0=mob?22:18;
+ zf.style.clipPath=`inset(${t0*(1-e)}% ${s0*(1-e)}% ${b0*(1-e)}% ${s0*(1-e)}% round ${999*(1-e)+0}px ${999*(1-e)}px ${28*(1-e)}px ${28*(1-e)}px)`;
+ zimg.style.transform=`scale(${1.25-.25*e})`;zf.style.setProperty('--dk',clamp((zp-.35)/.2));
+ const li2=zp<.42?-1:zp<.62?0:zp<.82?1:2;zl.forEach((h,i)=>h.classList.toggle('on',i===li2));zcap.style.color=zp>.4?'rgba(255,255,255,.75)':'';
+ /* manifesto */
+ const r=mf.getBoundingClientRect(),pr=clamp((H*.85-r.top)/(r.height+H*.35)),n=Math.round(pr*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n));
+ /* signatures */
+ const sp=prog(sigSec);track.style.transform=`translate3d(${-sp*trackMax}px,0,0)`;hp.style.transform=`scaleX(${sp})`;
+ /* rails */
+ const rr=rails.getBoundingClientRect(),rp=(H-rr.top)/(H+rr.height);r1.style.transform=`translate3d(${-rp*40}%,0,0)`;r2.style.transform=`translate3d(${(rp*40)-40}%,0,0)`;
+ if(!reduce){pars.forEach(p=>{const q=p.getBoundingClientRect();p.style.setProperty('--py',`${(q.top-H/2)*-(+p.dataset.par)}px`)});pars2.forEach(p=>{const q=p.getBoundingClientRect();p.style.setProperty('--py2',`${(q.top-H/2)*-(+p.dataset.par2)}px`)})}
+ tick=false};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+const onResize=()=>{sizeSig();layFan(1,0);onScroll()};addEventListener('resize',onResize);
+
+/* cursor, magnetic, fan parallax */
+if(fine&&!reduce){const cur=$('#cur'),dot=$('#dot');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px)`});
+ const lp=()=>{cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(lp)};lp();
+ document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('.gl figure,.rail figure,.card'))});
+ $('#top').addEventListener('pointermove',e=>{mxn=e.clientX/innerWidth-.5;myn=e.clientY/innerHeight-.5;if(scrollY<innerHeight&&fanOpen)layFan(1+clamp(scrollY/innerHeight)*.9,clamp(scrollY/innerHeight)*innerHeight*.25)});
+ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transition='transform .7s cubic-bezier(.22,1,.36,1)';b.style.transform='';setTimeout(()=>b.style.transition='',700)})})}
+
+const burger=$('#burger');
+burger.onclick=()=>{const o=document.body.classList.toggle('open');burger.setAttribute('aria-expanded',o);lenis&&(o?lenis.stop():lenis.start())};
+$('#links').addEventListener('click',e=>{if(e.target.closest('a')){document.body.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+/* gold dust */
+const cv=$('#dust'),c2=cv.getContext('2d');let W,H2,P=[];
+const size=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H2=cv.clientHeight;cv.width=W*r;cv.height=H2*r;c2.setTransform(r,0,0,r,0,0);P=Array.from({length:Math.round(W*H2/11000)},()=>({x:Math.random()*W,y:Math.random()*H2,r:Math.random()*1.9+.3,v:Math.random()*.28+.05,a:Math.random()*6.3}))};
+const dro=new ResizeObserver(size);dro.observe(cv);
+const loop=()=>{c2.clearRect(0,0,W,H2);for(const p of P){p.y-=p.v;p.a+=.02;if(p.y<-5)p.y=H2+5;c2.globalAlpha=.3+.35*Math.sin(p.a);c2.fillStyle='#b07a36';c2.beginPath();c2.arc(p.x+Math.sin(p.a)*6,p.y,p.r,0,7);c2.fill()}if(scrollY<innerHeight)requestAnimationFrame(loop);else setTimeout(()=>requestAnimationFrame(loop),400)};
+if(!reduce)requestAnimationFrame(loop);
+
+
+/* ---------- builder ---------- */
+const BASES=[['glass','Sundae glass'],['cone','Waffle cone'],['cup','Paper cup']];
+const TOPS=[['fudge','Hot fudge'],['mango','Fresh mango'],['nuts','Dry fruits'],['jelly','Jelly'],['cream','Whipped cream'],['cherry','Cherry'],['wafer','Wafer']];
+const B={base:'glass',scoops:[],tops:new Set(['cream','cherry'])};let prevB={base:null,scoops:[],tops:new Set()};
+const ob=$('#obase'),os=$('#oscoop'),ot=$('#otop');
+ob.innerHTML=BASES.map(b=>`<button data-v="${b[0]}">${b[1]}</button>`).join('');
+os.innerHTML=scoops.map(s=>`<button data-v="${esc(s[0])}" style="--c:${FCOL[s[0]]}"><i></i>${esc(s[0])} <small>₹${s[1]}</small></button>`).join('');
+ot.innerHTML=TOPS.map(t=>`<button data-v="${t[0]}">${t[1]}</button>`).join('');
+const PRICE=Object.fromEntries(scoops.map(s=>[s[0],s[1]]));
+const SP=[{y:226,r:60},{y:168,r:52},{y:120,r:44}];
+const svgScoop=(c,p,anim)=>{const{y,r}=p,x=150;let bump='';for(let k=0;k<5;k++)bump+=` q${r*.2} ${r*.32} ${r*.4} 0`;return `<g class="${anim?'drop':''}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r} ${y+r*.2}${bump} L${x+r} ${y} L${x-r} ${y}Z" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#bv-sh)"/></g>`};
+const baseSVG={glass:`<path d="M66 250 Q72 336 130 352 L141 364 L141 392 Q112 396 104 410 L196 410 Q188 396 159 392 L159 364 L170 352 Q228 336 234 250 Z" fill="url(#bv-glass)" stroke="#c9ae84" stroke-width="2"/><path d="M84 262 Q90 320 124 338" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+ cone:`<path d="M80 252 L220 252 L157 412 Q150 424 143 412 Z" fill="url(#bv-cone)"/><path d="M80 252 L220 252 L157 412 Q150 424 143 412 Z" fill="url(#bv-h)"/><path d="M74 252 Q150 268 226 252 L222 238 Q150 250 78 238 Z" fill="#8d5726"/>`,
+ cup:`<path d="M74 250 L226 250 L206 400 Q150 412 94 400 Z" fill="#fffaf0" stroke="#d8c4a0" stroke-width="2"/><path d="M80 292 L220 292 L216 322 L84 322 Z" fill="#A0662A" opacity=".85"/><text x="150" y="313" text-anchor="middle" font-family="Cormorant Garamond" font-size="18" fill="#F3E8D3" letter-spacing="3">CREMAURA</text>`};
+const renderB=()=>{
+ const n=B.scoops.length,top=n?SP[n-1]:{y:262,r:58},ty=top.y-top.r,tr=top.r,newBase=B.base!==prevB.base;
+ $('#bbase').innerHTML=`<g class="${newBase?'pop':''}">${baseSVG[B.base]}</g>`;
+ $('#bscoops').innerHTML=B.scoops.map((f,i)=>svgScoop(FCOL[f],SP[i],prevB.scoops[i]!==f)).join('');
+ const nw=k=>!prevB.tops.has(k)||newBase;let t='',j='';
+ if(B.tops.has('jelly')){const cubes=B.base==='cone'?[[96,258],[198,260],[120,266]]:[[108,300],[150,318],[186,298],[130,280],[170,284]];j=`<g class="${nw('jelly')?'pop':''}">${cubes.map(([x,y],i)=>`<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="${i%2?'#3fa66b':'#d6283c'}" opacity=".85" transform="rotate(${i*23} ${x+8} ${y+8})"/>`).join('')}</g>`}
+ if(B.tops.has('wafer'))t+=`<g class="${nw('wafer')?'pop':''}"><path d="M${150-tr*.55} ${ty+tr*.4} L${150-tr*1.15} ${ty-tr*1.1} L${150-tr*.2} ${ty+tr*.2}Z" fill="#d9a35a" stroke="#a8702e" stroke-width="2"/><path d="M${150-tr*.75} ${ty-tr*.2} L${150-tr*.5} ${ty+tr*.1}M${150-tr*.95} ${ty-tr*.6} L${150-tr*.55} ${ty-.1*tr}" stroke="#a8702e" stroke-width="2"/></g>`;
+ if(B.tops.has('fudge')){const d=[-.6,-.15,.35,.7].map((k,i)=>`<path d="M${150+k*tr} ${ty+tr*.45} v${14+i%2*16}" stroke="#3a1f0e" stroke-width="9" stroke-linecap="round"/>`).join('');t+=`<g class="${nw('fudge')?'pop':''}"><path d="M${150-tr*.92} ${ty+tr*.55} A${tr} ${tr} 0 0 1 ${150+tr*.92} ${ty+tr*.55} Q${150+tr*.5} ${ty+tr*.7} ${150} ${ty+tr*.5} Q${150-tr*.5} ${ty+tr*.72} ${150-tr*.92} ${ty+tr*.55}Z" fill="#3a1f0e"/>${d}<path d="M${150-tr*.5} ${ty+tr*.15} Q${150-tr*.2} ${ty-tr*.05} ${150+tr*.1} ${ty+tr*.05}" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/></g>`}
+ if(B.tops.has('mango'))t+=`<g class="${nw('mango')?'pop':''}">${[[-.6,.3],[-.2,.05],[.25,.15],[.6,.35],[0,.4],[-.4,.55]].map(([a,b],i)=>`<rect x="${150+a*tr-8}" y="${ty+b*tr-8}" width="16" height="14" rx="3" fill="#F6A623" stroke="#d98a12" transform="rotate(${i*31} ${150+a*tr} ${ty+b*tr})"/>`).join('')}</g>`;
+ if(B.tops.has('nuts'))t+=`<g class="${nw('nuts')?'pop':''}">${[[-.5,.2],[-.1,.12],[.3,.25],[.55,.45],[-.3,.45],[.1,.5],[-.7,.5]].map(([a,b],i)=>`<ellipse cx="${150+a*tr}" cy="${ty+b*tr}" rx="6" ry="3.6" fill="${i%3?'#c8955a':'#8fae4a'}" transform="rotate(${i*40} ${150+a*tr} ${ty+b*tr})"/>`).join('')}</g>`;
+ let cy=ty;if(B.tops.has('cream')){t+=`<g class="${nw('cream')?'drop':''}"><ellipse cx="150" cy="${ty+4}" rx="34" ry="13" fill="#fffdf7" stroke="#eadfca"/><ellipse cx="150" cy="${ty-8}" rx="25" ry="11" fill="#fffdf7" stroke="#eadfca"/><ellipse cx="150" cy="${ty-19}" rx="15" ry="9" fill="#fffdf7" stroke="#eadfca"/><path d="M150 ${ty-27} q4 -8 0 -12" stroke="#eadfca" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;cy=ty-30}
+ if(B.tops.has('cherry'))t+=`<g class="${nw('cherry')?'drop':''}"><circle cx="150" cy="${cy-10}" r="13" fill="#c1272d"/><circle cx="145" cy="${cy-15}" r="4" fill="#fff" opacity=".6"/><path d="M152 ${cy-22} Q158 ${cy-42} 172 ${cy-50}" stroke="#5a3b1a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+ $('#bjelly').innerHTML=j;$('#btops').innerHTML=t;
+ const total=B.scoops.reduce((a,f)=>a+PRICE[f],0);$('#bprice').textContent='₹'+total;$('#scount').textContent=`${n} of 3`;
+ const tl=TOPS.filter(x=>B.tops.has(x[0])).map(x=>x[1].toLowerCase());
+ const desc=`${BASES.find(b=>b[0]===B.base)[1]}${n?' with '+B.scoops.join(', '):''}${tl.length?', finished with '+tl.join(', '):''}`;
+ $('#bdesc').textContent=n?desc:'Pick up to three scoops';
+ const msg=`Hi CremAura! I'd like a sundae: ${desc}. (Scoops total ₹${total})`;
+ $('#bwa').href='https://wa.me/?text='+encodeURIComponent(msg);B.msg=msg;
+ ob.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===B.base));
+ os.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',B.scoops.includes(b.dataset.v)));
+ ot.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',B.tops.has(b.dataset.v)));
+ prevB={base:B.base,scoops:[...B.scoops],tops:new Set(B.tops)};
+ try{localStorage.setItem('ca-build',JSON.stringify({base:B.base,scoops:B.scoops,tops:[...B.tops]}))}catch(_){}};
+ob.onclick=e=>{const b=e.target.closest('button');if(b){B.base=b.dataset.v;renderB()}};
+os.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,i=B.scoops.indexOf(v);if(i>-1)B.scoops.splice(i,1);else{if(B.scoops.length>=3)B.scoops.shift(),prevB.scoops=[];B.scoops.push(v)}if(i>-1)prevB.scoops=[...B.scoops];renderB()};
+ot.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;B.tops.has(v)?B.tops.delete(v):B.tops.add(v);renderB()};
+const toast=(el,m)=>{el.textContent=m;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',4000)};
+const copy=async(txt,el)=>{try{await navigator.clipboard.writeText(txt);toast(el,'Copied. Paste it into your message to CremAura.')}catch(_){toast(el,txt)}};
+$('#bcopy').onclick=()=>copy(B.msg||'',$('#btoast'));
+$('#bdm').addEventListener('click',()=>sendTo(B.msg||'',$('#btoast')));
+$('#breset').onclick=()=>{B.base='glass';B.scoops=[];B.tops=new Set(['cream','cherry']);prevB={base:null,scoops:[],tops:new Set()};renderB()};
+try{const sv=JSON.parse(localStorage.getItem('ca-build')||'null');if(sv){if(BASES.some(b=>b[0]===sv.base))B.base=sv.base;B.scoops=(sv.scoops||[]).filter(f=>PRICE[f]).slice(0,3);B.tops=new Set((sv.tops||[]).filter(t=>TOPS.some(x=>x[0]===t)))}}catch(_){}
+if(!B.scoops.length)B.scoops=['Mango','Chikku Almond'];
+renderB();
+
+/* ---------- menu search ---------- */
+const msi=$('#msearch');
+msi.addEventListener('input',()=>{const q=msi.value.trim().toLowerCase();if(!q){tabs.style.opacity='';show(tabs.querySelector('[aria-selected=true]').textContent);return}
+ tabs.style.opacity='.4';const res=[];keys.forEach(k=>MENU[k].forEach(m=>{if((m[0]+' '+(m[2]||'')).toLowerCase().includes(q))res.push([k,m])}));
+ grid.innerHTML=res.length?res.map(([k,m],i)=>`<div class="it" style="animation-delay:${i*40}ms"><div class="row"><h3>${esc(m[0])}</h3><span class="dots"></span><span class="p">${m[1]?'₹'+m[1]:'Ask in store'}</span></div><div class="cat">${esc(k)}</div>${m[2]?`<p>${esc(m[2])}</p>`:''}</div>`).join(''):`<div class="empty">Nothing matches “${esc(msi.value)}”. Try mango, fudge or coconut.</div>`});
+tabs.addEventListener('click',()=>{if(msi.value){msi.value='';tabs.style.opacity=''}});
+
+/* ---------- party form ---------- */
+const sendTo=async(msg,el)=>{
+ if(CONTACT.whatsapp){const u='https://wa.me/'+CONTACT.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(msg);toast(el,'Opening WhatsApp with your message ready to send.');const w=window.open(u,'_blank');if(!w)location.href=u;return}
+ if(CONTACT.email){const u='mailto:'+CONTACT.email+'?subject='+encodeURIComponent('Enquiry from the CremAura website')+'&body='+encodeURIComponent(msg);toast(el,'Opening your email app with the enquiry filled in. Email: '+CONTACT.email);location.href=u;return}
+ try{await navigator.clipboard.writeText(msg)}catch(_){}
+ toast(el,'Your message is copied. Instagram is opening: paste it into the chat and send.');
+ const u='https://ig.me/m/'+CONTACT.instagram;const w=window.open(u,'_blank');if(!w)location.href=u};
+
+/* ---------- live closing time (IST) ---------- */
+const upd=()=>{try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const h=+p.find(x=>x.type==='hour').value,m=+p.find(x=>x.type==='minute').value;
+ if(h>=12){const left=1440-(h*60+m),txt=`Serving tonight · closes at midnight, ${Math.floor(left/60)}h ${left%60}m to go`;$('#closes').textContent=txt;$('#closes2').textContent=txt}else{$('#closes').textContent='Open daily till midnight';$('#closes2').textContent=''}}catch(_){}};
+upd();setInterval(upd,30000);
+
+/* ---------- drips ---------- */
+$$('.drip').forEach(d=>{let x=0,p='M0 0 H1440 V40';const pts=[];while(x<1440){const w=60+Math.random()*120,h=40+Math.random()*80;pts.push([x,w,h]);x+=w}
+ p='M0 0 H1440 V30 '+pts.reverse().map(([x0,w,h])=>{const mid=x0+w/2;return `L${x0+w} 30 C${x0+w*.8} 30 ${mid+14} ${30+h*.6} ${mid+12} ${30+h-12} A12 12 0 0 1 ${mid-12} ${30+h-12} C${mid-14} ${30+h*.6} ${x0+w*.2} 30 ${x0} 30`}).join(' ')+' Z';
+ d.innerHTML=`<svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="${p}" fill="${d.dataset.fill}"/></svg>`;io.observe(d)});
+
+/* ---------- floating button + nav scramble ---------- */
+const fab=$('#fab');addEventListener('scroll',()=>{const v=$('#visit').getBoundingClientRect();fab.classList.toggle('on',scrollY>innerHeight*1.2&&v.top>innerHeight*.6)},{passive:true});
+if(fine&&!reduce)$$('.links a:not(.btn)').forEach(a=>{const o=a.textContent,L='CREMAURAcremaura';a.addEventListener('mouseenter',()=>{let f=0;clearInterval(a._s);a._s=setInterval(()=>{a.textContent=[...o].map((c,i)=>i<f/2?c:(c===' '?' ':L[Math.random()*L.length|0])).join('');if(++f>o.length*2){clearInterval(a._s);a.textContent=o}},28)})});
+
+/* preloader with real image progress */
+sizeSig();layFan(1,0);onScroll();
+const imgs=$$('img'),prc=$('#prc'),pct=$('#pct');let done=0,shown=0;
+const tickP=()=>{const target=done/imgs.length*100;shown+=(target-shown)*.12;pct.textContent=Math.round(shown);prc.style.strokeDashoffset=503*(1-shown/100);if(shown<99.5&&!gone)requestAnimationFrame(tickP)};
+imgs.forEach(i=>{if(i.complete)done++;else{i.addEventListener('load',()=>done++,{once:true});i.addEventListener('error',()=>done++,{once:true})}});
+let gone=false;requestAnimationFrame(tickP);
+const go=()=>{if(gone)return;gone=true;pct.textContent='100';prc.style.strokeDashoffset=0;$('#pre').classList.add('out');document.body.classList.add('ready');setTimeout(()=>{fanOpen=1;sizeSig();layFan(1,0)},250)};
+addEventListener('load',()=>setTimeout(go,reduce?0:900));setTimeout(go,5000);
+}
+</script>
+</body>
+</html>
